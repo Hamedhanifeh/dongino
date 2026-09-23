@@ -92,7 +92,7 @@
 | --- | --- | --- | --- | --- | --- |
 | Critical | Dongino Scoped Change Guard | P0 | Limit edits to task scope; inspect diff; revert unrelated changes. | Ready in repo | Codex; mirrored as rules for Sites |
 | Critical | Dongino Regression Guard | P0/P1 | Require relevant tests and prevent silent breakage. | Ready in repo | Codex |
-| Critical | Dongino Testing Standard | P1 | Map change types to unit/integration/security/E2E/regression tests. | Create first | Codex |
+| Critical | Dongino Testing Standard | P1 | Map change types to unit/integration/security/E2E/regression tests. | Ready in repo | Codex |
 | Critical | Dongino DB Migration Safety | P2 | Safe additive/versioned migrations, rehearsal and data-loss checks. | Create before P2 | Codex |
 | Critical | Dongino Multi-Tenant Security | P2/P3 | Enforce tenant boundaries and negative authorization tests. | Create before P2 | Codex |
 | Critical | Dongino Financial Integrity | P7 | Preserve source-of-truth, integer money, transactions and verification. | Create before P7 | Codex |

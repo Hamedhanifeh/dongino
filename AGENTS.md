@@ -47,6 +47,8 @@ For any task that modifies repository files, apply the workflow in `skills/dongi
 
 For tasks that change existing behavior or carry regression risk, also apply `skills/dongino-regression-guard/SKILL.md`. Use it alongside the Scoped Change Guard: the Scoped Change Guard limits what may change, while the Regression Guard verifies that affected and adjacent behavior remains correct.
 
+For implementation, bug-fix, migration, database/repository, authentication/tenant-isolation, UI-flow, pure-logic, or financial-logic tasks, apply `skills/dongino-testing-standard/SKILL.md` to map the change to its required test layers. A task is not complete while a required scope-related check fails; missing required coverage must be reported as a gap.
+
 ## Task completion
 
 A task is not complete merely because code was generated. A completed task must satisfy its explicit Definition of Done and include the relevant verification results.
