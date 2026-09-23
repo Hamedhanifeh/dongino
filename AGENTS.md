@@ -41,6 +41,10 @@ If documents conflict, stop and report the conflict. Do not guess which rule win
 - AI/OCR/voice may create drafts, but authoritative financial mutations require deterministic validation and user confirmation where specified.
 - The public marketing/SEO surface is separate from the authenticated/private app surface.
 
+## Repository skills
+
+For any task that modifies repository files, apply the workflow in `skills/dongino-scoped-change-guard/SKILL.md` before editing and again before completion. Domain-specific skills may add stricter rules later.
+
 ## Task completion
 
 A task is not complete merely because code was generated. A completed task must satisfy its explicit Definition of Done and include the relevant verification results.
