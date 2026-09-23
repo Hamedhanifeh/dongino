@@ -7,5 +7,6 @@ Each skill lives in its own directory and includes a `SKILL.md` file with front 
 Current skills:
 
 - `dongino-scoped-change-guard` — mandatory scope-preservation workflow for repository-modifying tasks.
+- `dongino-regression-guard` — behavior-preservation workflow for tasks that change existing behavior or carry regression risk.
 
 Skills complement, but do not override, `AGENTS.md`, `docs/MASTER_SPEC.md`, `docs/ROADMAP.md`, or `docs/DECISIONS.md`. If instructions conflict, stop and report the conflict.

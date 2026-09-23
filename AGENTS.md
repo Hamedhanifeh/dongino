@@ -45,6 +45,8 @@ If documents conflict, stop and report the conflict. Do not guess which rule win
 
 For any task that modifies repository files, apply the workflow in `skills/dongino-scoped-change-guard/SKILL.md` before editing and again before completion. Domain-specific skills may add stricter rules later.
 
+For tasks that change existing behavior or carry regression risk, also apply `skills/dongino-regression-guard/SKILL.md`. Use it alongside the Scoped Change Guard: the Scoped Change Guard limits what may change, while the Regression Guard verifies that affected and adjacent behavior remains correct.
+
 ## Task completion
 
 A task is not complete merely because code was generated. A completed task must satisfy its explicit Definition of Done and include the relevant verification results.
