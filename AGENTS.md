@@ -51,6 +51,8 @@ For implementation, bug-fix, migration, database/repository, authentication/tena
 
 ## Task completion
 
+Follow `docs/DEVELOPMENT_PROTOCOL.md` for task lifecycle, risk classification, review, acceptance, commit, and execution-plan requirements.
+
 A task is not complete merely because code was generated. A completed task must satisfy its explicit Definition of Done and include the relevant verification results.
 
 Do not proceed into later roadmap phases unless the current task authorizes it.
