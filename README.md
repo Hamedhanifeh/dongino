@@ -6,9 +6,9 @@ The product is being rebuilt as a production-ready multi-tenant system. The dete
 
 ## Current status
 
-**Phase P0 — Project Governance & Blueprint**
+**Phase P1 — Repository & Development Foundation**
 
-Production implementation has not started yet. The repository currently contains the product specification, roadmap, governance rules, and execution scaffolding needed before application code is introduced.
+P0 governance is complete. Product feature implementation has not started yet; P1 is foundation work that begins with the Stack Decision Gate and then establishes a safe, reproducible development environment.
 
 ## Repository map
 
