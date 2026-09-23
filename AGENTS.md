@@ -43,7 +43,9 @@ If documents conflict, stop and report the conflict. Do not guess which rule win
 
 ## Repository skills
 
-For any task that modifies repository files, apply the workflow in `skills/dongino-scoped-change-guard/SKILL.md` before editing and again before completion. Domain-specific skills may add stricter rules later.
+Repo-local Codex skills live under `.agents/skills/`.
+
+For any task that modifies repository files, apply `.agents/skills/dongino-scoped-change-guard/SKILL.md` before editing and again before completion. Apply any additional skill named by the current task or relevant domain rules.
 
 ## Task completion
 

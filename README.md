@@ -13,6 +13,7 @@ Production implementation has not started yet. The repository currently contains
 ## Repository map
 
 - `AGENTS.md` — permanent instructions for Codex/AI agents.
+- `.agents/skills/` — repo-local Codex skills for repeatable development workflows.
 - `docs/MASTER_SPEC.md` — canonical product and architecture specification.
 - `docs/ROADMAP.md` — canonical roadmap, feature register, skills backlog, and execution protocol.
 - `docs/DECISIONS.md` — locked product/architecture decisions.
