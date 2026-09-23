@@ -15,6 +15,7 @@ This document records product and architecture decisions that are currently lock
 | D009 | AI/OCR/voice cannot directly commit authoritative financial records. | AI creates drafts; confirmation and deterministic validation precede save. | Locked | P12/P15. |
 | D010 | Development is atomic and scope-preserving. | Fits Codex limits and reduces regression risk. | Locked | Every task. |
 | D011 | Dongino has two distinct web surfaces: the functional app and a public marketing/SEO surface. | The app remains the product while the public landing surface supports discovery without exposing private content. | Locked | P10A implementation or if deployment topology materially changes. |
+| D012 | Select and record the baseline implementation stack through an explicit Stack Decision Gate at the start of P1 before stack-dependent foundation work; P2 consumes that approved stack rather than selecting it. | Removes the P1/P2 circular dependency and prevents agents from silently inventing technology choices. | Locked | Only if phase sequencing materially changes. |
 
 ## Change rule
 

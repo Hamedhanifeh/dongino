@@ -170,7 +170,7 @@ Pipeline حاکم: AI Input → Structured Draft → User Confirmation → Deter
 
 - Development، Staging و Production از هم جدا هستند.
 - Database migration، seed/demo data، backup/restore، env/secrets و rollback strategy جزو سیستم توسعه‌اند.
-- CI باید حداقل lint/typecheck/testهای لازم را اجرا کند؛ جزئیات Stack در Phase معماری قفل می‌شود.
+- CI باید حداقل lint/typecheck/testهای لازم را اجرا کند؛ baseline Stack فقط از طریق Stack Decision Gate صریح در ابتدای P1 قفل می‌شود.
 - Releaseهای حساس شامل migration/security/financial smoke checks هستند.
 - Logging، error tracking، health checks و audit قبل از Launch عمومی باید وجود داشته باشند.
 ## 19. نقش ابزارهای AI
@@ -221,14 +221,14 @@ Pipeline حاکم: AI Input → Structured Draft → User Confirmation → Deter
 
 ## 23. مواردی که عمداً هنوز قفل نشده‌اند
 
-- Frontend/backend framework نهایی.
+- Frontend/backend framework و runtime نهایی.
 - Database/Auth/Storage provider نهایی.
 - Hosting provider و topology نهایی.
 - CI/CD provider و observability vendor.
 - OCR/AI/Voice provider.
 - Push notification provider.
 - مدل درآمدی دقیق و قیمت‌گذاری.
-این تصمیم‌ها در Phase مربوط با معیارهای فنی، هزینه، قابلیت Deploy مستقل، امنیت و محدودیت‌های روز اتخاذ می‌شوند؛ زود قفل‌کردن آن‌ها مزیت معماری محسوب نمی‌شود.
+انتخاب‌های اجرایی Framework/Runtime/Database/Auth/Storage/Hosting/CI در طول P0 عمداً قفل نمی‌شوند. baseline implementation stack در ابتدای P1 و فقط از طریق یک Stack Decision Gate صریح، با معیارهای فنی، هزینه، قابلیت Deploy مستقل، امنیت و محدودیت‌های روز انتخاب و ثبت می‌شود؛ هیچ کار foundation وابسته به Stack پیش از تأیید این Gate آغاز نمی‌شود. P2 Stack را انتخاب نمی‌کند و معماری Application و Domain/Data Model را بر پایه Stack تأییدشده P1 نهایی می‌کند. سایر تصمیم‌های فهرست‌شده در Phase مربوط خود اتخاذ می‌شوند.
 
 ## 24. SEO، Discoverability و Public Marketing Surface
 
