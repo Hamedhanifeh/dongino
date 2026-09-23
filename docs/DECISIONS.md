@@ -1,0 +1,21 @@
+# Dongino Decision Log
+
+This document records product and architecture decisions that are currently locked. It is derived from the approved roadmap/specification and should be updated when a decision is intentionally changed.
+
+| ID | Decision | Rationale | Status | Revisit At |
+| --- | --- | --- | --- | --- |
+| D001 | Build Dongino as multi-user / multi-tenant from day one. | Retrofitting tenant isolation later is risky and expensive. | Locked | Only if product direction fundamentally changes. |
+| D002 | Use Workspace-based ownership/authorization model. | Supports future shared groups, managers, and collaboration better than `owner_user_id` everywhere. | Locked | P2 architecture review. |
+| D003 | User and Friend are distinct entities. | A financial friend may not be registered; later linking must remain possible. | Locked | P5 implementation. |
+| D004 | Codex is the primary coding agent; Sites is primarily for UI/prototyping. | Keeps production code and version control independent of Sites runtime. | Locked | If tool capabilities materially change. |
+| D005 | Git/GitHub is the source of truth for code. | Enables diff, rollback, review, and atomic task workflow. | Locked | — |
+| D006 | Future-ready, not future-built. | Architect for later features without building community, ads, or AI prematurely. | Locked | Each phase gate. |
+| D007 | Financial amounts are integer toman and the finance engine is deterministic. | Avoids floating-point ambiguity and preserves financial invariants. | Locked | P7-P8. |
+| D008 | Cache is rebuildable and never source of truth. | Prevents cache drift from corrupting financial truth. | Locked | P9. |
+| D009 | AI/OCR/voice cannot directly commit authoritative financial records. | AI creates drafts; confirmation and deterministic validation precede save. | Locked | P12/P15. |
+| D010 | Development is atomic and scope-preserving. | Fits Codex limits and reduces regression risk. | Locked | Every task. |
+| D011 | Dongino has two distinct web surfaces: the functional app and a public marketing/SEO surface. | The app remains the product while the public landing surface supports discovery without exposing private content. | Locked | P10A implementation or if deployment topology materially changes. |
+
+## Change rule
+
+Do not silently rewrite a locked decision. If a task requires changing one, document the proposed change, rationale, affected phases, and migration impact before implementation.
