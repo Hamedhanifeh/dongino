@@ -170,7 +170,7 @@ Pipeline حاکم: AI Input → Structured Draft → User Confirmation → Deter
 
 - Development، Staging و Production از هم جدا هستند.
 - Database migration، seed/demo data، backup/restore، env/secrets و rollback strategy جزو سیستم توسعه‌اند.
-- CI باید حداقل lint/typecheck/testهای لازم را اجرا کند؛ baseline Stack فقط از طریق Stack Decision Gate صریح در ابتدای P1 قفل می‌شود.
+- GitHub Actions پلتفرم baseline برای CI است و باید حداقل lint/typecheck/testهای لازم را اجرا کند؛ workflow و checkهای دقیق در Taskهای foundation مجاز بعدی ساخته می‌شوند.
 - Vercel می‌تواند برای Development، Preview، Staging یا Early Production استفاده شود، اما نباید به dependency معماری تبدیل شود؛ Deploy مستقل روی یک Standard Linux VPS باید همیشه پشتیبانی شود.
 - Application runtime و Core behavior نباید به Vercel-only services مانند proprietary Vercel KV، Blob، Cron، Edge-only runtime behavior یا سرویس مشابه وابسته باشند، مگر اینکه تصمیم صریح بعدی آن را مجاز کند.
 - Persistent files/media نباید به filesystem سرور Application متکی باشند و Environment configuration باید portable بماند.
@@ -225,14 +225,19 @@ Pipeline حاکم: AI Input → Structured Draft → User Confirmation → Deter
 
 ## 23. مواردی که عمداً هنوز قفل نشده‌اند
 
-- Frontend/backend framework و runtime نهایی.
-- Database/Auth/Storage provider نهایی.
+- PostgreSQL remote provider و hosting topology، ORM/query builder و migration tool.
+- Object Storage provider؛ abstraction باید provider-independent و S3-compatible باشد.
 - Hosting provider و topology نهایی، subject to Stack/Deployment decisions و الزام قفل‌شده Deployment Portability.
-- CI/CD provider و observability vendor.
+- Observability، monitoring و error-tracking vendor.
+- Realtime، queue/background jobs، cron و SMTP/email provider.
 - OCR/AI/Voice provider.
 - Push notification provider.
+- Search provider، CDN topology و self-hosted database topology.
 - مدل درآمدی دقیق و قیمت‌گذاری.
-انتخاب‌های اجرایی Framework/Runtime/Database/Auth/Storage/Hosting/CI در طول P0 عمداً قفل نمی‌شوند. baseline implementation stack در ابتدای P1 و فقط از طریق یک Stack Decision Gate صریح، با معیارهای فنی، هزینه، قابلیت Deploy مستقل، امنیت و محدودیت‌های روز انتخاب و ثبت می‌شود؛ هیچ کار foundation وابسته به Stack پیش از تأیید این Gate آغاز نمی‌شود. Hosting details همچنان در Stack/Deployment decisions تعیین می‌شوند، اما portability دور از Vercel و پشتیبانی از Standard Linux VPS اکنون requirement قفل‌شده‌اند. P2 Stack را انتخاب نمی‌کند و معماری Application و Domain/Data Model را بر پایه Stack تأییدشده P1 نهایی می‌کند. سایر تصمیم‌های فهرست‌شده در Phase مربوط خود اتخاذ می‌شوند.
+
+Stack Decision Gate ابتدای P1 با D014 و D015 تأیید شده است. baseline قفل‌شده شامل Next.js App Router، TypeScript strict mode، Node.js 24 LTS، pnpm، PostgreSQL استاندارد، Better Auth، Tailwind CSS، Vitest، Playwright و GitHub Actions است. PostgreSQL موتور authoritative پایگاه داده است و Supabase بخشی از Stack نیست. Business APIها و authorization/domain logic داخل Dongino می‌مانند؛ Better Auth فقط primitives احراز هویت را فراهم می‌کند و Workspace همچنان مرز اصلی ownership/authorization و multi-tenant isolation است.
+
+Persistent media از abstraction مستقل از provider و سازگار با S3 استفاده می‌کند و به filesystem سرور Application متکی نیست. Providerهای Storage، Realtime، Jobs/Cron و Email همچنان deferred هستند. الزام‌های D013 بدون تغییر برقرارند: Vercel اختیاری است، Standard Linux VPS باید بدون application rewrite پشتیبانی شود و Shataban Host ترجیح فعلی است نه dependency معماری. P2 این Stack را مصرف می‌کند، آن را دوباره انتخاب نمی‌کند، و exact PostgreSQL query/migration abstraction و معماری Application/Domain/Data Model را نهایی می‌کند. سند canonical جزئیات و مرزها `docs/architecture/STACK.md` است.
 
 ## 24. SEO، Discoverability و Public Marketing Surface
 
